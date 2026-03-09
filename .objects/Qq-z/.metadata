@@ -1,0 +1,12 @@
+﻿{
+  "Name": "Firefox UiBank-Loan Apply",
+  "Type": "App",
+  "Id": "Qq-z62lYDE6ABsD5Uy9mLQ",
+  "Reference": "j3xamSZOfE2hxAlvg0sorQ/Qq-z62lYDE6ABsD5Uy9mLQ",
+  "Created": "2026-03-09T08:41:48.5614517Z",
+  "Updated": "2026-03-09T08:41:48.5614517Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.1.0.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=25.12.1.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

@@ -1,0 +1,379 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Process" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property sap2010:Annotation.AnnotationText="Transaction item to be processed." Name="in_TransactionItem" Type="InArgument(ui:QueueItem)" />
+    <x:Property sap2010:Annotation.AnnotationText="Dictionary structure to store configuration data of the process (settings, constants and assets)." Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>818.4,454.4</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>ProcessTransaction_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="50">
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Runtime.InteropServices</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Windows.Forms</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities.Models</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="80">
+      <AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>System.Windows.Forms</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence sap2010:Annotation.AnnotationText="Invoke major steps of the business process, which are usually implemented by multiple subworkflows.&#xA;&#xA;If a BusinessRuleException is thrown, the transaction is skipped. &#xA;If another kind of exception occurs, the current transaction can be retried. " DisplayName="Process" sap:VirtualizedContainerService.HintSize="1056.4,5090.4" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log Message Process Start" sap:VirtualizedContainerService.HintSize="486.4,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Started Process&quot;]" />
+    <ui:Comment DisplayName="Comment (placeholder)" sap:VirtualizedContainerService.HintSize="486.4,88" sap2010:WorkflowViewState.IdRef="Comment_1" Text="//  Invoke steps of the process" />
+    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Firefox UiBank-Loan Apply" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="486.4,4727.2" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="Simulate" ScopeGuid="73e06e5e-12fa-403e-a27d-5ceab6da4061" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="484.8,4533.6" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <Sequence.Variables>
+              <Variable x:TypeArguments="x:String" Name="loanstatus" />
+            </Sequence.Variables>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <uix:NCheckState DisplayName="Check App State ''Email Address of Reques…''" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="451.2,918.4" sap2010:WorkflowViewState.IdRef="NCheckState_1" ScopeIdentifier="73e06e5e-12fa-403e-a27d-5ceab6da4061" Version="V5">
+              <uix:NCheckState.IfExists>
+                <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="449.6,225.6" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_2" Message="[&quot;Page loaded&quot;]" />
+                </Sequence>
+              </uix:NCheckState.IfExists>
+              <uix:NCheckState.IfNotExists>
+                <Sequence DisplayName="Target does not appear" sap:VirtualizedContainerService.HintSize="449.6,348" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Error" Message="[&quot;Not Loaded&quot;]" />
+                  <Throw Exception="[NEW SystemException(&quot;The page not loaded&quot;)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_1" />
+                </Sequence>
+              </uix:NCheckState.IfNotExists>
+              <uix:NCheckState.Target>
+                <uix:TargetAnchorable BrowserURL="uibank.uipath.com/loans/apply" CVScreenId="44df1b96-7a9e-43ba-a4a9-c76464793d64" ContentHash="qF8tZEBMG0Cn81n5jUgGJw" CvElementArea="810, 322, 317, 35" CvType="InputBox" DesignTimeRectangle="810, 323, 318, 34" DesignTimeScaleFactor="0.625" ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='email' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl id='email' tag='INPUT' type='email' class='form-control uibank-input ng-pristine ng-valid ng-touched' placeholder='Enter email address' aaname='' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="6a2046e7-9ad5-4883-b6e5-e7613c9d6528" InformativeScreenshot="60050c947c22a0ad288d5626a8a2c371.jpg" IsResponsive="True" Reference="j3xamSZOfE2hxAlvg0sorQ/DFDBB4MqiUySRXdTK43UXQ" ScopeSelectorArgument="&lt;html app='firefox.exe' title='UiBank-Loan Apply' /&gt;" SearchSteps="FuzzySelector, CV" Version="V6">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                      <uix:Target CVScreenId="44df1b96-7a9e-43ba-a4a9-c76464793d64" CvTextArea="807, 310, 98, 11" CvTextArgument="timall Address of Requester" CvType="Text" DesignTimeRectangle="810, 311, 95, 12" ElementType="Text" FullSelectorArgument="&lt;webctrl tag='LABEL' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='LABEL' type='' class='uibank-label' aaname='Email Address of Requester' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Email Address of Requester' /&gt;" Guid="1a7d1cf3-e81c-4d0f-a1f3-53a1bbfcfc33" SearchSteps="FuzzySelector, CV" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                  <uix:TargetAnchorable.PointOffset>
+                    <uix:PointOffset />
+                  </uix:TargetAnchorable.PointOffset>
+                </uix:TargetAnchorable>
+              </uix:NCheckState.Target>
+            </uix:NCheckState>
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="None" ClipboardMode="Never" DisplayName="Type Into ''Email Address of Reques…''" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="451.2,245.6" sap2010:WorkflowViewState.IdRef="NTypeInto_1" InteractionMode="SameAsCard" ScopeIdentifier="73e06e5e-12fa-403e-a27d-5ceab6da4061" Text="[in_TransactionItem.SpecificContent(&quot;Email&quot;).ToString]" Version="V5">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable BrowserURL="uibank.uipath.com/loans/apply" CVScreenId="44df1b96-7a9e-43ba-a4a9-c76464793d64" ContentHash="qF8tZEBMG0Cn81n5jUgGJw" CvElementArea="810, 322, 317, 35" CvType="InputBox" DesignTimeRectangle="810, 323, 318, 34" DesignTimeScaleFactor="0.625" ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='email' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl id='email' tag='INPUT' type='email' class='form-control uibank-input ng-pristine ng-valid ng-touched' placeholder='Enter email address' aaname='' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="6a2046e7-9ad5-4883-b6e5-e7613c9d6528" InformativeScreenshot="60050c947c22a0ad288d5626a8a2c371.jpg" IsResponsive="True" Reference="j3xamSZOfE2hxAlvg0sorQ/DFDBB4MqiUySRXdTK43UXQ" ScopeSelectorArgument="&lt;html app='firefox.exe' title='UiBank-Loan Apply' /&gt;" SearchSteps="FuzzySelector, CV" Version="V6">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                      <uix:Target CVScreenId="44df1b96-7a9e-43ba-a4a9-c76464793d64" CvTextArea="807, 310, 98, 11" CvTextArgument="timall Address of Requester" CvType="Text" DesignTimeRectangle="810, 311, 95, 12" ElementType="Text" FullSelectorArgument="&lt;webctrl tag='LABEL' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='LABEL' type='' class='uibank-label' aaname='Email Address of Requester' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Email Address of Requester' /&gt;" Guid="1a7d1cf3-e81c-4d0f-a1f3-53a1bbfcfc33" SearchSteps="FuzzySelector, CV" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                  <uix:TargetAnchorable.PointOffset>
+                    <uix:PointOffset />
+                  </uix:TargetAnchorable.PointOffset>
+                </uix:TargetAnchorable>
+              </uix:NTypeInto.Target>
+              <uix:NTypeInto.VerifyOptions>
+                <uix:VerifyExecutionTypeIntoOptions DisplayName="{x:Null}" Mode="Appears">
+                  <uix:VerifyExecutionTypeIntoOptions.Retry>
+                    <InArgument x:TypeArguments="x:Boolean" />
+                  </uix:VerifyExecutionTypeIntoOptions.Retry>
+                  <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                    <InArgument x:TypeArguments="x:Double" />
+                  </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                </uix:VerifyExecutionTypeIntoOptions>
+              </uix:NTypeInto.VerifyOptions>
+            </uix:NTypeInto>
+            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_4" Message="[&quot;Email Id Typed&quot;]" />
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="None" ClipboardMode="Never" DisplayName="Type Into ''Loan Amount Requested''" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="451.2,245.6" sap2010:WorkflowViewState.IdRef="NTypeInto_2" InteractionMode="SameAsCard" ScopeIdentifier="73e06e5e-12fa-403e-a27d-5ceab6da4061" Text="[in_TransactionItem.SpecificContent(&quot;LoanAmount&quot;).ToString]" Version="V5">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable BrowserURL="uibank.uipath.com/loans/apply" CVScreenId="44df1b96-7a9e-43ba-a4a9-c76464793d64" CvElementArea="810, 381, 318, 34" CvType="InputBox" DesignTimeRectangle="810, 382, 318, 34" DesignTimeScaleFactor="0.625" ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='amount' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl id='amount' tag='INPUT' type='number' class='form-control uibank-input ng-untouched ng-pristine ng-valid' placeholder='Enter loan amount you are looking for' aaname='' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="f64d3f33-1037-4741-a0c7-1c7e2dff5b3b" InformativeScreenshot="fdb58b362ca0616a93ae0fb2d00b0e87.jpg" IsResponsive="True" ScopeSelectorArgument="&lt;html app='firefox.exe' title='UiBank-Loan Apply' /&gt;" SearchSteps="FuzzySelector, CV" Version="V6">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                      <uix:Target CVScreenId="44df1b96-7a9e-43ba-a4a9-c76464793d64" CvTextArea="807, 369, 89, 12" CvTextArgument="Loan Amount Requested" CvType="Text" DesignTimeRectangle="810, 370, 86, 12" ElementType="Text" FullSelectorArgument="&lt;webctrl aaname='Loan Amount Requested' tag='LABEL' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='Loan Amount Requested' tag='LABEL' type='' class='uibank-label' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' check:innerText='Loan Amount Requested' /&gt;" Guid="7a220b6c-577a-4646-ac43-9e18037c109d" SearchSteps="FuzzySelector, CV" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                  <uix:TargetAnchorable.PointOffset>
+                    <uix:PointOffset />
+                  </uix:TargetAnchorable.PointOffset>
+                </uix:TargetAnchorable>
+              </uix:NTypeInto.Target>
+              <uix:NTypeInto.VerifyOptions>
+                <uix:VerifyExecutionTypeIntoOptions DisplayName="{x:Null}" Mode="Appears">
+                  <uix:VerifyExecutionTypeIntoOptions.Retry>
+                    <InArgument x:TypeArguments="x:Boolean" />
+                  </uix:VerifyExecutionTypeIntoOptions.Retry>
+                  <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                    <InArgument x:TypeArguments="x:Double" />
+                  </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                </uix:VerifyExecutionTypeIntoOptions>
+              </uix:NTypeInto.VerifyOptions>
+            </uix:NTypeInto>
+            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_5" Message="[&quot;Loan Amount Typed&quot;]" />
+            <uix:NSelectItem DisplayName="Select Item ''Loan Term''" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="451.2,194.4" sap2010:WorkflowViewState.IdRef="NSelectItem_1" Item="5" ScopeIdentifier="73e06e5e-12fa-403e-a27d-5ceab6da4061" Version="V5">
+              <uix:NSelectItem.Items>
+                <scg:List x:TypeArguments="x:String" Capacity="5">
+                  <x:String>Select your loan term</x:String>
+                  <x:String>1</x:String>
+                  <x:String>3</x:String>
+                  <x:String>5</x:String>
+                  <x:String>10</x:String>
+                </scg:List>
+              </uix:NSelectItem.Items>
+              <uix:NSelectItem.Target>
+                <uix:TargetAnchorable BrowserURL="uibank.uipath.com/loans/apply" CVScreenId="44df1b96-7a9e-43ba-a4a9-c76464793d64" CvElementArea="809, 440, 318, 35" CvType="InputBox" DesignTimeRectangle="810, 441, 318, 34" DesignTimeScaleFactor="0.625" ElementType="DropDown" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='term' tag='SELECT' /&gt;" FuzzySelectorArgument="&lt;webctrl id='term' tag='SELECT' type='number' class='form-control uibank-input select-color ng-untouched ng-pristine ng-invalid' aaname='' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="0e08d6ba-699f-4878-b46f-957887b4f8fe" InformativeScreenshot="336f683edc3451dfb78a0717dabb798e.jpg" ScopeSelectorArgument="&lt;html app='firefox.exe' title='UiBank-Loan Apply' /&gt;" SearchSteps="FuzzySelector, CV" Version="V6">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                      <uix:Target CVScreenId="44df1b96-7a9e-43ba-a4a9-c76464793d64" CvTextArea="807, 429, 40, 10" CvTextArgument="Loon Term" CvType="Text" DesignTimeRectangle="810, 429, 37, 12" ElementType="Text" FullSelectorArgument="&lt;webctrl aaname='Loan Term' tag='LABEL' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='Loan Term' tag='LABEL' type='' class='uibank-label' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' check:innerText='Loan Term' /&gt;" Guid="3c0038b4-1138-4be6-b827-5686d13656aa" SearchSteps="FuzzySelector, CV" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                  <uix:TargetAnchorable.PointOffset>
+                    <uix:PointOffset />
+                  </uix:TargetAnchorable.PointOffset>
+                </uix:TargetAnchorable>
+              </uix:NSelectItem.Target>
+            </uix:NSelectItem>
+            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_6" Message="[&quot;Loan Term Typed&quot;]" />
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="None" ClipboardMode="Never" DisplayName="Type Into ''Current Yearly Income (…''" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="451.2,245.6" sap2010:WorkflowViewState.IdRef="NTypeInto_3" InteractionMode="SameAsCard" ScopeIdentifier="73e06e5e-12fa-403e-a27d-5ceab6da4061" Text="[in_TransactionItem.SpecificContent(&quot;YearlyIncome&quot;).ToString]" Version="V5">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable BrowserURL="uibank.uipath.com/loans/apply" CVScreenId="44df1b96-7a9e-43ba-a4a9-c76464793d64" CvElementArea="809, 499, 318, 34" CvType="InputBox" DesignTimeRectangle="810, 500, 318, 34" DesignTimeScaleFactor="0.625" ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='income' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl id='income' tag='INPUT' type='number' class='form-control uibank-input ng-untouched ng-pristine ng-valid' placeholder='How much do you make before taxes a year?' aaname='Current Yearly Income (Before Taxes)' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="36cdaff3-5feb-45a5-b33f-dbc011dc3ce5" InformativeScreenshot="11c9692e9d070826c4113bd19ca2834c.jpg" IsResponsive="True" ScopeSelectorArgument="&lt;html app='firefox.exe' title='UiBank-Loan Apply' /&gt;" SearchSteps="FuzzySelector, CV" Version="V6">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                      <uix:Target CVScreenId="44df1b96-7a9e-43ba-a4a9-c76464793d64" CvTextArea="807, 486, 133, 12" CvTextArgument="Current Yeorty woome (sefore Towes)" CvType="Text" DesignTimeRectangle="810, 488, 130, 12" ElementType="Text" FullSelectorArgument="&lt;webctrl aaname='Current Yearly Income (Before Taxes)' tag='LABEL' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='Current Yearly Income (Before Taxes)' tag='LABEL' type='' class='uibank-label' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' check:innerText='Current Yearly Income (Before Taxes)' /&gt;" Guid="7d09d5b6-e002-4caf-9dca-287a4833da23" SearchSteps="FuzzySelector, CV" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                  <uix:TargetAnchorable.PointOffset>
+                    <uix:PointOffset />
+                  </uix:TargetAnchorable.PointOffset>
+                </uix:TargetAnchorable>
+              </uix:NTypeInto.Target>
+              <uix:NTypeInto.VerifyOptions>
+                <uix:VerifyExecutionTypeIntoOptions DisplayName="{x:Null}" Mode="Appears">
+                  <uix:VerifyExecutionTypeIntoOptions.Retry>
+                    <InArgument x:TypeArguments="x:Boolean" />
+                  </uix:VerifyExecutionTypeIntoOptions.Retry>
+                  <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                    <InArgument x:TypeArguments="x:Double" />
+                  </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                </uix:VerifyExecutionTypeIntoOptions>
+              </uix:NTypeInto.VerifyOptions>
+            </uix:NTypeInto>
+            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_7" Message="[&quot;Yearly Income Typed&quot;]" />
+            <If Condition="[CInt(in_TransactionItem.SpecificContent(&quot;Age&quot;)) &gt;= 18]" sap:VirtualizedContainerService.HintSize="451.2,835.2" sap2010:WorkflowViewState.IdRef="If_1">
+              <If.Then>
+                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,471.2" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="None" ClipboardMode="Never" DisplayName="Type Into ''Age''" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,245.6" sap2010:WorkflowViewState.IdRef="NTypeInto_4" InteractionMode="SameAsCard" ScopeIdentifier="73e06e5e-12fa-403e-a27d-5ceab6da4061" Text="[in_TransactionItem.SpecificContent(&quot;Age&quot;).ToString]" Version="V5">
+                    <uix:NTypeInto.Target>
+                      <uix:TargetAnchorable BrowserURL="uibank.uipath.com/loans/apply" CVScreenId="44df1b96-7a9e-43ba-a4a9-c76464793d64" CvElementArea="810, 558, 317, 35" CvType="InputBox" DesignTimeRectangle="810, 559, 318, 34" DesignTimeScaleFactor="0.625" ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='age' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl id='age' tag='INPUT' type='number' class='form-control uibank-input ng-untouched ng-pristine ng-valid' placeholder='Please enter your age' aaname='Age' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="d3929c7d-d768-4217-9e78-03329d3efe55" InformativeScreenshot="23f9e878e2d09d783904b7c484cf6221.jpg" IsResponsive="True" ScopeSelectorArgument="&lt;html app='firefox.exe' title='UiBank-Loan Apply' /&gt;" SearchSteps="FuzzySelector, CV" Version="V6">
+                        <uix:TargetAnchorable.Anchors>
+                          <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                            <uix:Target CVScreenId="44df1b96-7a9e-43ba-a4a9-c76464793d64" CvTextArea="807, 547, 17, 10" CvTextArgument="Age" CvType="Text" DesignTimeRectangle="810, 547, 14, 12" ElementType="Text" FullSelectorArgument="&lt;webctrl aaname='Age' tag='LABEL' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='Age' tag='LABEL' type='' class='uibank-label' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' check:innerText='Age' /&gt;" Guid="64f8ed32-3b68-41bb-980a-e8a949f5e229" SearchSteps="FuzzySelector, CV" />
+                          </scg:List>
+                        </uix:TargetAnchorable.Anchors>
+                        <uix:TargetAnchorable.PointOffset>
+                          <uix:PointOffset />
+                        </uix:TargetAnchorable.PointOffset>
+                      </uix:TargetAnchorable>
+                    </uix:NTypeInto.Target>
+                    <uix:NTypeInto.VerifyOptions>
+                      <uix:VerifyExecutionTypeIntoOptions DisplayName="{x:Null}" Mode="Appears">
+                        <uix:VerifyExecutionTypeIntoOptions.Retry>
+                          <InArgument x:TypeArguments="x:Boolean" />
+                        </uix:VerifyExecutionTypeIntoOptions.Retry>
+                        <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                          <InArgument x:TypeArguments="x:Double" />
+                        </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                      </uix:VerifyExecutionTypeIntoOptions>
+                    </uix:NTypeInto.VerifyOptions>
+                  </uix:NTypeInto>
+                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_8" Message="[&quot;Age Typed&quot;]" />
+                </Sequence>
+              </If.Then>
+              <If.Else>
+                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="449.6,225.6" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_9" Message="[&quot;Age Below 18&quot;]" />
+                </Sequence>
+              </If.Else>
+            </If>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click ''Submit Loan Application''" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="451.2,193.6" sap2010:WorkflowViewState.IdRef="NClick_1" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="73e06e5e-12fa-403e-a27d-5ceab6da4061" Version="V5">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable BrowserURL="uibank.uipath.com/loans/apply" CVScreenId="44df1b96-7a9e-43ba-a4a9-c76464793d64" CvElementArea="891, 621, 154, 32" CvTextArea="904, 630, 128, 15" CvTextArgument="Submit Loan Application" CvType="Button" DesignTimeRectangle="893, 623, 152, 30" DesignTimeScaleFactor="0.625" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='submitButton' tag='BUTTON' /&gt;" FuzzySelectorArgument="&lt;webctrl id='submitButton' tag='BUTTON' type='submit' class='btn btn-white' aaname='Submit Loan Application' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Submit Loan Application' /&gt;" Guid="0efa2239-f251-4d5f-a493-22ad8e913ddf" InformativeScreenshot="9ffdbdbb67de496d9cef3b99a6c2aedb.jpg" ScopeSelectorArgument="&lt;html app='firefox.exe' title='UiBank-Loan Apply' /&gt;" SearchSteps="Selector, CV" Version="V6">
+                  <uix:TargetAnchorable.PointOffset>
+                    <uix:PointOffset />
+                  </uix:TargetAnchorable.PointOffset>
+                </uix:TargetAnchorable>
+              </uix:NClick.Target>
+            </uix:NClick>
+            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_10" Level="Info" Message="[&quot;Loan Application Submitted&quot;]" />
+            <uix:NGetText DisplayName="Get Text ''Congrats!''" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="451.2,142.4" sap2010:WorkflowViewState.IdRef="NGetText_1" ScopeIdentifier="73e06e5e-12fa-403e-a27d-5ceab6da4061" TextString="[loanstatus]" Version="V5">
+              <uix:NGetText.Target>
+                <uix:TargetAnchorable BrowserURL="uibank.uipath.com/loans/result/69aea337718c97004a48b01b/4/true" CVScreenId="cbff8e23-9c3b-4ad1-892c-0315a085592d" CvType="AnyWordGroup" DesignTimeRectangle="415, 251, 1172, 36" DesignTimeScaleFactor="0.625" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='H1' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='H1' type='' class='text-center text-white header' matching:class='fuzzy' fuzzylevel:class='0.0' /&gt;" Guid="35a34b78-78ef-403f-96a4-aab7a3eb60cb" InformativeScreenshot="303f4ac44aad2f9af2f4a42576483580.jpg" ScopeSelectorArgument="&lt;html app='firefox.exe' title='UiBank-Loan result' /&gt;" SearchSteps="Selector, CV" Version="V6">
+                  <uix:TargetAnchorable.PointOffset>
+                    <uix:PointOffset />
+                  </uix:TargetAnchorable.PointOffset>
+                </uix:TargetAnchorable>
+              </uix:NGetText.Target>
+            </uix:NGetText>
+            <If Condition="[loanstatus.Contains(&quot;Congrats!&quot;)]" sap:VirtualizedContainerService.HintSize="451.2,580.8" sap2010:WorkflowViewState.IdRef="If_2">
+              <If.Then>
+                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,225.6" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_11" Level="Info" Message="[&quot;Loan Application Successfull&quot;]" />
+                </Sequence>
+              </If.Then>
+              <If.Else>
+                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="449.6,225.6" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_12" Level="Info" Message="[&quot;Loan Application UnSuccessfull&quot;]" />
+                </Sequence>
+              </If.Else>
+            </If>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.OCREngine>
+        <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+          <ActivityFunc.Argument>
+            <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+          </ActivityFunc.Argument>
+        </ActivityFunc>
+      </uix:NApplicationCard.OCREngine>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="-9, -9, 1938, 1038" BrowserType="Firefox" ContentHash="x0MNyhr6ak-4nRvQGoOH7g" IconBase64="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" InformativeScreenshot="7c8fdf2d66688d7cd1fe1b3f190b0cd5.jpg" Reference="j3xamSZOfE2hxAlvg0sorQ/-M-8ddalOkW1cUPh6kvnDQ" Selector="&lt;html app='firefox.exe' title='UiBank-Loan Apply' /&gt;" Url="https://uibank.uipath.com/loans/apply" Version="V2" />
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+  </Sequence>
+</Activity>

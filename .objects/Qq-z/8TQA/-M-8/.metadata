@@ -1,0 +1,13 @@
+﻿{
+  "Name": "Firefox UiBank-Loan Apply",
+  "Type": "Screen",
+  "Id": "-M-8ddalOkW1cUPh6kvnDQ",
+  "Reference": "j3xamSZOfE2hxAlvg0sorQ/-M-8ddalOkW1cUPh6kvnDQ",
+  "ParentRef": "j3xamSZOfE2hxAlvg0sorQ/8TQABQtXn0aPz7lpjgWc4w",
+  "Created": "2026-03-09T08:41:48.606186Z",
+  "Updated": "2026-03-09T08:41:48.606186Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.1.0.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=25.12.1.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

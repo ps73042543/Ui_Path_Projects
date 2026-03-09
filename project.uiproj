@@ -1,0 +1,6 @@
+{
+  "Name": "UiBank_REF",
+  "ProjectType": "Process",
+  "Description": "Robotic Enterprise Framework",
+  "MainFile": "Main.xaml"
+}
