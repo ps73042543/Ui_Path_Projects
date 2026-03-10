@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="CmZFBpdP7ku_WcivF-q5tA" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="uibank.uipath.com/loans/result/69af6718718c97004a48b23b/4/true" CVScreenId="3799afd0-2d73-417f-8605-1f3c4eb92c25" CvTextArea="889, 254, 157, 36" CvTextArgument="Congrats!" CvType="Text" DesignTimeRectangle="362, 251, 1213, 36" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='H1' /&gt;" Guid="edaab331-1db6-49ae-8ddd-5f76d6e1552e" ScopeSelectorArgument="&lt;html app='firefox.exe' title='UiBank-Loan result' /&gt;" SearchSteps="Selector, CV" Version="V6" WaitForReadyArgument="Interactive">
+      <imageRef attrName="InformativeScreenshot" originalValue="462289eac0f95fa67b4f116259ba0a15.jpg" xmlns="">0dANIib2NokCH-cCuF4a1Mg</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">CheckState</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>
